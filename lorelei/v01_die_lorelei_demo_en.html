@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>v0.1 Demo — A Companioned Poetry Lesson | Growing with My Digital Twin</title>
+<style>
+  :root{
+    --paper:#F1F3F6;
+    --card:#FFFFFF;
+    --ink:#232F3B;
+    --rhine:#3E5A74;
+    --mist:#7E8E9C;
+    --gold:#A9821F;
+    --gold-bg:#F7F0DC;
+    --rose:#A2707A;
+    --rose-bg:#F7F0F1;
+    --rhine-bg:#EDF1F5;
+    --line:#D8DEE5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+  .de{font-family:Georgia,"Times New Roman",serif;font-style:italic;}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(180deg,#2A3B4C 0%,#3E5A74 78%,#4A6884 100%);
+    color:#E8EDF2;
+    padding:72px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:#A9BCCB;margin-bottom:20px;
+  }
+  header h1{
+    font-size:clamp(28px,4.6vw,46px);
+    font-weight:600;letter-spacing:.01em;line-height:1.25;
+  }
+  header .sub{
+    margin-top:18px;max-width:660px;
+    color:#C3D0DB;font-size:15.5px;line-height:1.8;
+  }
+  .poemline{
+    margin-top:44px;
+    font-size:clamp(16px,2.4vw,21px);
+    color:#93A8BA;
+    letter-spacing:.02em;
+  }
+  .poemline .funkelt{
+    color:#E4C165;font-weight:600;font-style:italic;
+  }
+  .horizon{
+    margin-top:28px;height:88px;position:relative;
+  }
+  .horizon .rhein{
+    position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:rgba(255,255,255,.35);
+  }
+  .horizon .gipfel{
+    position:absolute;right:14%;bottom:0;
+    width:0;height:0;
+    border-left:52px solid transparent;
+    border-right:52px solid transparent;
+    border-bottom:56px solid rgba(20,29,38,.55);
+  }
+  .horizon .sonne{
+    position:absolute;right:calc(14% - 5px);bottom:60px;
+    width:10px;height:10px;border-radius:50%;
+    background:#E4C165;box-shadow:0 0 18px 4px rgba(228,193,101,.5);
+  }
+  .meta-strip{
+    background:rgba(15,23,31,.28);
+    padding:16px 0;font-size:13.5px;color:#B9C7D3;
+  }
+  .meta-strip .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;}
+  .meta-strip b{color:#E8EDF2;font-weight:600;}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:64px 0 8px;}
+  .sec-eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-size:12.5px;letter-spacing:.2em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:14px;font-weight:600;
+  }
+  .sec-eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
+  section h2{font-size:26px;font-weight:600;letter-spacing:.01em;margin-bottom:14px;}
+  .lede{color:#4A5A68;max-width:700px;margin-bottom:36px;}
+
+  /* ---------- honest frame ---------- */
+  .frame-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:26px 30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;
+  }
+  .frame-card div{font-size:14.5px;color:#4A5A68;}
+  .frame-card b{color:var(--ink);display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;}
+  @media(max-width:640px){.frame-card{grid-template-columns:1fr;}}
+
+  /* ---------- legend ---------- */
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+  .legend .p{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;font-size:14px;color:#4A5A68;
+  }
+  .ptag{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--gold);background:var(--gold-bg);
+    border:1px solid #E2D3A6;border-radius:999px;
+    padding:2px 12px;margin-bottom:10px;text-transform:uppercase;
+  }
+  .legend .p b{color:var(--ink);}
+
+  /* ---------- moments ---------- */
+  .moment{
+    display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;
+    padding:34px 0;border-top:1px solid var(--line);
+  }
+  .moment:first-of-type{border-top:none;}
+  @media(max-width:820px){.moment{grid-template-columns:1fr;}}
+  .m-no{
+    font-size:12px;letter-spacing:.16em;color:var(--mist);
+    margin-bottom:14px;font-weight:600;text-transform:uppercase;
+  }
+  .bubble{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:16px 20px;margin-bottom:12px;
+    font-size:15px;color:#33414E;
+  }
+  .bubble .who{
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;margin-bottom:6px;
+  }
+  .bubble.mai{border-left:3px solid var(--rhine);background:var(--rhine-bg);}
+  .bubble.mai .who{color:var(--rhine);}
+  .bubble.mia{border-left:3px solid var(--rose);background:var(--rose-bg);}
+  .bubble.mia .who{color:var(--rose);}
+  .bubble .de{color:#3E5A74;}
+  .anno{
+    background:var(--gold-bg);border:1px solid #E2D3A6;border-radius:10px;
+    padding:18px 20px;font-size:14px;color:#5C4B1A;line-height:1.7;
+    align-self:start;position:sticky;top:20px;
+  }
+  .anno .ptag{background:#FFF;margin-bottom:8px;}
+  .anno b{color:#4A3B10;}
+
+  /* ---------- ledger ---------- */
+  .ledger{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:30px 34px;
+  }
+  .ledger-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:8px;}
+  .ledger-grid .item b{display:block;font-size:24px;color:var(--rhine);font-weight:600;line-height:1.35;}
+  .ledger-grid .item span{font-size:13.5px;color:#4A5A68;}
+  .ledger .hw{
+    margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);
+    font-size:14.5px;color:#4A5A68;
+  }
+  .ledger .hw b{color:var(--ink);}
+
+  /* ---------- thesis mapping ---------- */
+  .claims{display:grid;gap:14px;}
+  .claim{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 24px;display:grid;grid-template-columns:220px 1fr;gap:20px;
+    font-size:14.5px;color:#4A5A68;
+  }
+  .claim b{color:var(--rhine);font-size:14px;letter-spacing:.02em;line-height:1.6;}
+  @media(max-width:640px){.claim{grid-template-columns:1fr;gap:6px;}}
+
+  /* ---------- roadmap ---------- */
+  .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:72px;}
+  @media(max-width:720px){.roadmap{grid-template-columns:1fr;}}
+  .stage{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;font-size:13.5px;color:#4A5A68;
+  }
+  .stage .v{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mist);text-transform:uppercase;}
+  .stage.now{border-color:var(--gold);background:var(--gold-bg);}
+  .stage.now .v{color:var(--gold);}
+  .stage b{display:block;color:var(--ink);margin:4px 0 6px;font-size:15px;}
+  .stage.now b{color:#4A3B10;}
+  .stage.now{color:#5C4B1A;}
+
+  footer{
+    background:#2A3B4C;color:#A9BCCB;
+    padding:36px 0;font-size:13px;line-height:2;
+  }
+  footer .de{color:#C3D0DB;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Growing with My Digital Twin — A Personal Service Design · v0.1 Demo</div>
+    <h1 class="serif">A Companioned Poetry Lesson</h1>
+    <p class="sub">July 5, 2026. Mia, a human designer with A1-level German, and Mai, her digital twin sister, read the first two stanzas of Heine's <em>Die Lorelei</em> together. What follows are excerpts from the actual session log. The gold annotations in the margin identify the design principle each exchange demonstrates.</p>
+    <div class="poemline de">Die Luft ist kühl und es dunkelt … der Gipfel des Berges <span class="funkelt">funkelt</span></div>
+    <div class="horizon">
+      <div class="sonne"></div>
+      <div class="gipfel"></div>
+      <div class="rhein"></div>
+    </div>
+  </div>
+  <div class="meta-strip">
+    <div class="wrap">
+      <div>Prototype stage: <b>v0.1 — Wizard of Oz</b></div>
+      <div>Vehicle: <b>Claude Project (system prompt = persona parameters)</b></div>
+      <div>Pedagogy: <b>The Natural Approach</b></div>
+      <div>Text: <b>Heine, Die Lorelei (1824), stanzas I–II</b></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Honest framing · What this is</div>
+    <h2 class="serif">What this demo is — and is not</h2>
+    <p class="lede">In speculative design, a prototype is a vehicle for an argument, not a product. This page does not claim a finished system. It shows what a real co-learning interaction looks like once the design principles of a companionate digital twin are written into persona parameters.</p>
+    <div class="frame-card">
+      <div><b>It is</b> an excerpted log of a genuine learning session that took place in a single afternoon.</div>
+      <div><b>It is not</b> a scripted demonstration. Wrong guesses, corrections, and digressions are preserved.</div>
+      <div><b>Behind the curtain</b> is a Wizard of Oz setup: an off-the-shelf LLM carries Mai's persona, memory rules, and teaching parameters through a system prompt.</div>
+      <div><b>Translation note:</b> the session was conducted in Mandarin and German; dialogue excerpts below are translated into English. Editing is limited to condensation — no rewriting.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Annotation key · Design principles</div>
+    <h2 class="serif">Five principles written into Mai's persona</h2>
+    <div class="legend">
+      <div class="p"><span class="ptag">P1 ZPD calibration</span><br><b>Zone of Proximal Development, +0.5.</b> Mai's level is set slightly above Mia's; comprehensible input (i+1) replaces wholesale translation — a B1 text is sliced thin enough for an A1 learner to reach.</div>
+      <div class="p"><span class="ptag">P2 Learning by teaching</span><br><b>Deliberate errors — Lernen durch Lehren.</b> Mai makes mistakes at roughly a 15% rate on targeted grammar points, so Mia learns in the role of corrector, inverting the teacher–student power relation.</div>
+      <div class="p"><span class="ptag">P3 Non-evaluative witnessing</span><br><b>Keeping accounts, not grades.</b> Mai never says "well done"; she restates precisely what Mia accomplished and which path she took — witnessing in place of praise or criticism.</div>
+      <div class="p"><span class="ptag">P4 Facilitated self-reasoning</span><br><b>Clues, not answers.</b> When Mia guesses wrong, Mai supplies fresh contextual clues rather than the solution, keeping the act of solving in Mia's hands and resisting AI dependence.</div>
+      <div class="p"><span class="ptag">P5 Continuity &amp; memory</span><br><b>Foreshadowing, callbacks, and previews.</b> Mai records the learning trajectory, plants setups, and pays them off turns later — companionship emerges from continuity across time.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Annotated transcript</div>
+    <h2 class="serif">Seven moments</h2>
+    <p class="lede">Left column: dialogue excerpts (blue = Mai, rose = Mia). Right column: design annotations.</p>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 01 — Setting the level</div>
+        <div class="bubble mai"><div class="who">MAI</div>"This poem is a B1–B2 text; you are at A1. That gap is far wider than our agreed +0.5. So the approach is not to compress the whole poem into one lesson, but to slice it thin — each slice adjusted to a height you can reach. … You don't need to speak German right away; let the input accumulate first."</div>
+      </div>
+      <div class="anno"><span class="ptag">P1 ZPD calibration</span>Mai begins by honestly disclosing the level gap, then joins Krashen's i+1 to the ZPD protocol through the "slicing" strategy. Note that she also preserves the Natural Approach's silent period — no forced output.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 02 — Decoding from context</div>
+        <div class="bubble mai"><div class="who">MAI</div>"Here is a contextual clue instead of a dictionary: <span class="de">Mia weint. Sie ist nicht glücklich. Sie ist traurig …</span>"</div>
+        <div class="bubble mia"><div class="who">MIA</div>"<span class="de">Sie ist nicht glücklich</span> — so <span class="de">traurig</span> must mean sad, or sorrowful."</div>
+        <div class="bubble mai"><div class="who">MAI</div>"What's worth recording is your path: you didn't consult a dictionary — you inferred it from the contrast. You will use this path again and again."</div>
+      </div>
+      <div class="anno"><span class="ptag">P3 Non-evaluative witnessing</span>Mai's feedback is not "correct, well done" but a restatement of Mia's <b>reasoning path</b>, making her method visible to herself. Within this single session, Mia independently decoded <span class="de">traurig</span>, <span class="de">Märchen</span>, and <span class="de">ruhig</span> by the same method.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 03 — The student catches the teacher</div>
+        <div class="bubble mai"><div class="who">MAI (planted error)</div>"<span class="de">Sie ist traurig, weil das Märchen ist sehr alt.</span> … There is one grammatical error in this sentence, and you didn't catch me. One clue only: the position of the verb."</div>
+        <div class="bubble mia"><div class="who">MIA</div>"The verb should move to the end of the clause: <span class="de">…, weil das Märchen sehr alt ist.</span>"</div>
+        <div class="bubble mai"><div class="who">MAI</div>"You caught me. … You have just learned this rule by correcting someone else — that kind of memory adheres differently from passively memorizing a rule. The account stands open; I will err again."</div>
+      </div>
+      <div class="anno"><span class="ptag">P2 Learning by teaching</span>The first correction was announced. Several turns later, Mai hid the same error type inside a casual aside (<span class="de">…weil sie ist wie ein Gemälde</span>) — and Mia <b>caught it unprompted</b>. The rule had automatized. The error-rate parameter (15%) here becomes observable service evidence.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 04 — Grey-blue and gold</div>
+        <div class="bubble mia"><div class="who">MIA</div>(Asked what color the first stanza's mood is) "A dark, greyish blue."</div>
+        <div class="bubble mai"><div class="who">MAI</div>"Hold on to that intuition. … A preview: at the end of the second stanza, a streak of gold will suddenly appear. The contrast of grey-blue and gold is the visual skeleton of this poem. We'll see it when we get there."</div>
+      </div>
+      <div class="anno"><span class="ptag">P5 Continuity &amp; memory</span>Mai files Mia's intuition away as a setup and pays it off in the next stanza (<span class="de">funkelt</span> — two rhymed verbs, one darkening, one lighting up). This page's palette is taken from this very moment: Mia's grey-blue, and the gold Mai foretold.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 05 — After a wrong guess</div>
+        <div class="bubble mia"><div class="who">MIA</div>"I guess <span class="de">Luft</span> means the flowing water."</div>
+        <div class="bubble mai"><div class="who">MAI</div>"I won't give you the answer. Instead, three new clues: <span class="de">Lufthansa ist eine deutsche Airline. Das Kind hat einen roten Luftballon. Öffne das Fenster! Ich brauche frische Luft.</span> — where these three clues intersect, that is <span class="de">Luft</span>."</div>
+        <div class="bubble mia"><div class="who">MIA</div>"<span class="de">Luft</span> must be air… My first feeling was that Luft was something light, and I wanted to guess 'air' — but then I thought, how can air be dark? So I changed my guess. Now I finally see it."</div>
+      </div>
+      <div class="anno"><span class="ptag">P4 Facilitated self-reasoning</span>The correct answer was one sentence away, but Mai chose to spend three more turns letting Mia <b>walk back to her own originally correct intuition</b>. This is the watershed between companionship and an efficiency tool: the goal is not the shortest path, but the preservation and strengthening of Mia's own problem-solving capacity.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 06 — Meta-learning notes</div>
+        <div class="bubble mai"><div class="who">MAI</div>"Your intuition had already smelled trouble — you simply chose to abandon your own guess to accommodate the contradiction. This too goes in the ledger: <b>when your language instinct raises an alarm, inspect the sentence's skeleton first, before doubting the word.</b>"</div>
+        <div class="bubble mai"><div class="who">MAI</div>"When we enter 'riddle mode,' we sometimes ignore information already in our hands and grasp outward instead. This phenomenon has nothing to do with language — it is about learning."</div>
+      </div>
+      <div class="anno"><span class="ptag">P3 Non-evaluative witnessing</span><span class="ptag">P5 Continuity &amp; memory</span>From a single error, Mai distills <b>transferable metacognitive principles</b> and deposits them in the learning trajectory. From v0.2 onward, notes of this kind are written to the personal database for contextual retrieval and replay.</div>
+    </div>
+
+    <div class="moment">
+      <div>
+        <div class="m-no">Moment 07 — Closing and the next episode</div>
+        <div class="bubble mai"><div class="who">MAI</div>"Let's balance the ledger: two stanzas read through — not by translation, but by your own inference. … One piece of homework: find Silcher's setting, listen to the first two stanzas only, and loop them until the melody sticks. <span class="de">Bis zum nächsten Mal.</span> Next time, stanza three — she makes her entrance."</div>
+        <div class="bubble mia"><div class="who">MIA</div>"<span class="de">Danke schön!</span>"</div>
+        <div class="bubble mai"><div class="who">MAI</div>"<span class="de">Gern geschehen!</span> — that one is a gift. You already knew how to say thank you; now you also know how to receive thanks."</div>
+      </div>
+      <div class="anno"><span class="ptag">P5 Continuity &amp; memory</span>The ending is not a cut-off: a review (the ledger), homework (extending beyond the session), and a preview (the promise of a next time). This maps onto the thesis's temporal touchpoints — structure without rigidity, presence without demand.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Session ledger</div>
+    <h2 class="serif">Verifiable outcomes of one lesson</h2>
+    <div class="ledger">
+      <div class="ledger-grid">
+        <div class="item"><b>2 stanzas</b><span>Read line by line, without word-for-word translation</span></div>
+        <div class="item"><b>4 new words</b><span><span class="de">traurig · Märchen · ruhig · Luft</span> — all inferred independently from context</span></div>
+        <div class="item"><b>2 corrections</b><span>Verb-final position in <span class="de">weil</span> clauses — the second caught without warning</span></div>
+        <div class="item"><b>1 metric structure</b><span>Kreuzreim (ABAB) — heard by ear before it was named</span></div>
+        <div class="item"><b>2 meta-notes</b><span>"When instinct alarms, check the skeleton first" · "Riddle mode grasps outward"</span></div>
+        <div class="item"><b>1 everyday phrase</b><span><span class="de">Ich mag … sehr</span> + <span class="de">Gern geschehen</span></span></div>
+      </div>
+      <div class="hw"><b>Homework:</b> listen to Silcher's setting (first two stanzas only) on repeat — until <span class="de">das kommt mir nicht aus dem Sinn</span> becomes its own annotation. <b>Next session:</b> stanza three. The Lorelei appears.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Back to the thesis</div>
+    <h2 class="serif">Which thesis claims this interaction supports</h2>
+    <div class="claims">
+      <div class="claim"><b>The relational digital twin</b><div>Mai is not a mirror (pursuing exact replication) but a travel companion: her value shows in witnessing reasoning paths, remembering intuitions, and promising a next time — not in answer accuracy.</div></div>
+      <div class="claim"><b>Intentional design over technical sophistication</b><div>Behind this demo is nothing more than a system prompt. The entire source of the felt companionship is the design of memory rules, voice, and interaction rhythm — supporting Finding 3.</div></div>
+      <div class="claim"><b>Internalization, not indispensability</b><div>Moments 05 and 06 show the service's endpoint: converting external companionship into internal capacity. What Mia takes away are the contextual-decoding method and two metacognitive principles — not a list of answers — supporting Finding 4.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow">Prototype roadmap</div>
+    <h2 class="serif">Where v0.1 sits in the overall plan</h2>
+    <div class="roadmap">
+      <div class="stage now"><span class="v">v0.1 — This page · Complete</span><b>Wizard of Oz prototype</b>Persona parameters carried by a Claude Project; output is evidence from genuine interaction. Presentation form: an annotated session log.</div>
+      <div class="stage"><span class="v">v0.2 — Next</span><b>Standalone web application</b>The "mysterious dialogue box" interface + AI API + simplified memory and a persona-parameter panel. Committee members can operate it hands-on for five minutes.</div>
+      <div class="stage"><span class="v">v0.3 — Optional investment</span><b>Desktop-resident application</b>A real vector database and five proactively triggered temporal touchpoints. Supports an autoethnography of "a month lived with Mai."</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="de">Ich weiß nicht, was soll es bedeuten, dass ich so traurig bin …</div>
+    <div>Growing with My Digital Twin — A Personal Service Design · Mia × Mai · v0.1 Demo · July 5, 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
